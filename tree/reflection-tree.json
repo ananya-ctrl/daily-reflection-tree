@@ -1,0 +1,529 @@
+{
+  "tree_id": "daily_reflection_tree_v1",
+  "title": "Daily Reflection Tree",
+  "version": "1.0",
+  "start_node": "START",
+  "nodes": [
+    {
+      "id": "START",
+      "type": "start",
+      "text": "Welcome. This reflection will help you observe how you are interpreting a recent situation.",
+      "next": "BRIDGE_INTRO_1"
+    },
+
+    {
+      "id": "BRIDGE_INTRO_1",
+      "type": "bridge",
+      "text": "Think of one recent moment from your day that felt emotionally significant.",
+      "next": "BRIDGE_INTRO_2"
+    },
+
+    {
+      "id": "BRIDGE_INTRO_2",
+      "type": "bridge",
+      "text": "Do not overthink it. Just choose the moment that still feels emotionally alive for you.",
+      "next": "Q1_EVENT_CLARITY"
+    },
+
+    {
+      "id": "Q1_EVENT_CLARITY",
+      "type": "question",
+      "axis": "context",
+      "text": "Which best describes the situation you want to reflect on?",
+      "options": [
+        {
+          "label": "A conflict or misunderstanding with someone",
+          "next": "Q2_CONTROL"
+        },
+        {
+          "label": "A disappointment or setback",
+          "next": "Q2_CONTROL"
+        },
+        {
+          "label": "A moment where I felt stuck or frustrated",
+          "next": "Q2_CONTROL"
+        },
+        {
+          "label": "A moment where I felt proud or responsible",
+          "next": "Q2_CONTROL"
+        }
+      ]
+    },
+
+    {
+      "id": "Q2_CONTROL",
+      "type": "question",
+      "axis": "locus",
+      "text": "When you think about this situation, what feels most true first?",
+      "options": [
+        {
+          "label": "Mostly life or other people caused it",
+          "signals": {
+            "victim": 1
+          },
+          "next": "DECISION_LOCUS_1"
+        },
+        {
+          "label": "It was mixed, but I had some part in it",
+          "signals": {
+            "victor": 1
+          },
+          "next": "DECISION_LOCUS_1"
+        },
+        {
+          "label": "My response mattered more than the situation",
+          "signals": {
+            "victor": 2
+          },
+          "next": "DECISION_LOCUS_1"
+        }
+      ]
+    },
+
+    {
+      "id": "DECISION_LOCUS_1",
+      "type": "decision",
+      "decision_rule": "dominant(locus)",
+      "branches": [
+        {
+          "when": "victim",
+          "next": "REFLECT_LOCUS_VICTIM_1"
+        },
+        {
+          "when": "victor",
+          "next": "REFLECT_LOCUS_VICTOR_1"
+        },
+        {
+          "when": "tie",
+          "next": "Q2B_AGENCY"
+        }
+      ]
+    },
+
+    {
+      "id": "REFLECT_LOCUS_VICTIM_1",
+      "type": "reflection",
+      "text": "It sounds like the situation feels heavy and externally driven right now. Before moving on, notice whether giving all the power to the situation is making you feel more stuck.",
+      "next": "Q2B_AGENCY"
+    },
+
+    {
+      "id": "REFLECT_LOCUS_VICTOR_1",
+      "type": "reflection",
+      "text": "You are already noticing your own role in the situation. That usually opens the door to agency and learning.",
+      "next": "Q2B_AGENCY"
+    },
+
+    {
+      "id": "Q2B_AGENCY",
+      "type": "question",
+      "axis": "locus",
+      "text": "Which of these feels closest to your next possible move?",
+      "options": [
+        {
+          "label": "There is not much I can do unless others change first",
+          "signals": {
+            "victim": 1
+          },
+          "next": "DECISION_LOCUS_2"
+        },
+        {
+          "label": "I can improve at least one part of my response",
+          "signals": {
+            "victor": 1
+          },
+          "next": "DECISION_LOCUS_2"
+        },
+        {
+          "label": "Even if the situation was unfair, I still have agency in what I do next",
+          "signals": {
+            "victor": 2
+          },
+          "next": "DECISION_LOCUS_2"
+        }
+      ]
+    },
+
+    {
+      "id": "DECISION_LOCUS_2",
+      "type": "decision",
+      "decision_rule": "dominant(locus)",
+      "branches": [
+        {
+          "when": "victim",
+          "next": "REFLECT_LOCUS_VICTIM_2"
+        },
+        {
+          "when": "victor",
+          "next": "REFLECT_LOCUS_VICTOR_2"
+        },
+        {
+          "when": "tie",
+          "next": "Q3_RESPONSE"
+        }
+      ]
+    },
+
+    {
+      "id": "REFLECT_LOCUS_VICTIM_2",
+      "type": "reflection",
+      "text": "A part of you may still be waiting for the outer world to unlock movement. That is understandable, but it can quietly reduce your freedom.",
+      "next": "Q3_RESPONSE"
+    },
+
+    {
+      "id": "REFLECT_LOCUS_VICTOR_2",
+      "type": "reflection",
+      "text": "You are leaning toward agency. That does not deny difficulty; it means you are not giving away your power.",
+      "next": "Q3_RESPONSE"
+    },
+
+    {
+      "id": "Q3_RESPONSE",
+      "type": "question",
+      "axis": "locus",
+      "text": "What did you focus on more during the moment?",
+      "options": [
+        {
+          "label": "What others did wrong",
+          "signals": {
+            "victim": 1
+          },
+          "next": "Q4_ACTION"
+        },
+        {
+          "label": "What I could have done differently",
+          "signals": {
+            "victor": 1
+          },
+          "next": "Q4_ACTION"
+        },
+        {
+          "label": "Both of these",
+          "signals": {
+            "victim": 1,
+            "victor": 1
+          },
+          "next": "Q4_ACTION"
+        }
+      ]
+    },
+
+    {
+      "id": "Q4_ACTION",
+      "type": "question",
+      "axis": "locus",
+      "text": "If this happened again, what would you most likely do?",
+      "options": [
+        {
+          "label": "Wait and hope others change first",
+          "signals": {
+            "victim": 1
+          },
+          "next": "BRIDGE_AXIS_2"
+        },
+        {
+          "label": "Change one part of my own response",
+          "signals": {
+            "victor": 1
+          },
+          "next": "BRIDGE_AXIS_2"
+        },
+        {
+          "label": "Pause, reflect, and choose a better action",
+          "signals": {
+            "victor": 2
+          },
+          "next": "BRIDGE_AXIS_2"
+        }
+      ]
+    },
+
+    {
+      "id": "BRIDGE_AXIS_2",
+      "type": "bridge",
+      "text": "Now shift from control to intention. Let us see whether your energy was moving toward contribution or entitlement.",
+      "next": "Q5_EXPECTATION"
+    },
+
+    {
+      "id": "Q5_EXPECTATION",
+      "type": "question",
+      "axis": "orientation",
+      "text": "In that moment, what expectation was strongest inside you?",
+      "options": [
+        {
+          "label": "People should have understood or supported me automatically",
+          "signals": {
+            "entitlement": 1
+          },
+          "next": "DECISION_ORIENTATION_1"
+        },
+        {
+          "label": "I wanted fairness, but I also had responsibilities",
+          "signals": {
+            "contribution": 1
+          },
+          "next": "DECISION_ORIENTATION_1"
+        },
+        {
+          "label": "I wanted to add value or improve the situation",
+          "signals": {
+            "contribution": 2
+          },
+          "next": "DECISION_ORIENTATION_1"
+        }
+      ]
+    },
+
+    {
+      "id": "DECISION_ORIENTATION_1",
+      "type": "decision",
+      "decision_rule": "dominant(orientation)",
+      "branches": [
+        {
+          "when": "entitlement",
+          "next": "REFLECT_ORIENTATION_ENTITLED_1"
+        },
+        {
+          "when": "contribution",
+          "next": "REFLECT_ORIENTATION_CONTRIBUTION_1"
+        },
+        {
+          "when": "tie",
+          "next": "Q6_GIVE_TAKE"
+        }
+      ]
+    },
+
+    {
+      "id": "REFLECT_ORIENTATION_ENTITLED_1",
+      "type": "reflection",
+      "text": "It seems a part of you expected something without clearly locating your own contribution. That does not make you wrong; it just points to a place where expectations may need examination.",
+      "next": "Q6_GIVE_TAKE"
+    },
+
+    {
+      "id": "REFLECT_ORIENTATION_CONTRIBUTION_1",
+      "type": "reflection",
+      "text": "You seem oriented toward contribution. That usually strengthens ownership, clarity, and trust in relationships.",
+      "next": "Q6_GIVE_TAKE"
+    },
+
+    {
+      "id": "Q6_GIVE_TAKE",
+      "type": "question",
+      "axis": "orientation",
+      "text": "Which sentence feels closest to your mindset?",
+      "options": [
+        {
+          "label": "Why am I not getting what I deserve?",
+          "signals": {
+            "entitlement": 1
+          },
+          "next": "Q7_IMPACT"
+        },
+        {
+          "label": "What is needed from me here?",
+          "signals": {
+            "contribution": 1
+          },
+          "next": "Q7_IMPACT"
+        },
+        {
+          "label": "What can I learn and offer next?",
+          "signals": {
+            "contribution": 2
+          },
+          "next": "Q7_IMPACT"
+        }
+      ]
+    },
+
+    {
+      "id": "Q7_IMPACT",
+      "type": "question",
+      "axis": "orientation",
+      "text": "When the situation became difficult, what did you protect most?",
+      "options": [
+        {
+          "label": "My comfort or my image",
+          "signals": {
+            "entitlement": 1
+          },
+          "next": "BRIDGE_AXIS_3"
+        },
+        {
+          "label": "The quality of the outcome",
+          "signals": {
+            "contribution": 1
+          },
+          "next": "BRIDGE_AXIS_3"
+        },
+        {
+          "label": "The relationship and the outcome together",
+          "signals": {
+            "contribution": 2
+          },
+          "next": "BRIDGE_AXIS_3"
+        }
+      ]
+    },
+
+    {
+      "id": "BRIDGE_AXIS_3",
+      "type": "bridge",
+      "text": "Now look at the radius of your concern. Were you mainly centered on yourself, or did you include the wider human picture?",
+      "next": "Q8_CONCERN"
+    },
+
+    {
+      "id": "Q8_CONCERN",
+      "type": "question",
+      "axis": "radius",
+      "text": "During that moment, whose needs were most present in your mind?",
+      "options": [
+        {
+          "label": "Mostly my own needs",
+          "signals": {
+            "self": 1
+          },
+          "next": "DECISION_RADIUS_1"
+        },
+        {
+          "label": "My needs and the other person's needs",
+          "signals": {
+            "other": 1
+          },
+          "next": "DECISION_RADIUS_1"
+        },
+        {
+          "label": "The shared impact on everyone involved",
+          "signals": {
+            "other": 2
+          },
+          "next": "DECISION_RADIUS_1"
+        }
+      ]
+    },
+
+    {
+      "id": "DECISION_RADIUS_1",
+      "type": "decision",
+      "decision_rule": "dominant(radius)",
+      "branches": [
+        {
+          "when": "self",
+          "next": "REFLECT_RADIUS_SELF_1"
+        },
+        {
+          "when": "other",
+          "next": "REFLECT_RADIUS_OTHER_1"
+        },
+        {
+          "when": "tie",
+          "next": "Q9_VIEW"
+        }
+      ]
+    },
+
+    {
+      "id": "REFLECT_RADIUS_SELF_1",
+      "type": "reflection",
+      "text": "Right now your awareness seems centered on your own experience. That is human, especially under stress, but it may narrow what you are able to understand.",
+      "next": "Q9_VIEW"
+    },
+
+    {
+      "id": "REFLECT_RADIUS_OTHER_1",
+      "type": "reflection",
+      "text": "You appear able to hold a wider field of concern. That often supports empathy, wiser action, and stronger long-term outcomes.",
+      "next": "Q9_VIEW"
+    },
+
+    {
+      "id": "Q9_VIEW",
+      "type": "question",
+      "axis": "radius",
+      "text": "Which thought feels closest to your deeper reflection now?",
+      "options": [
+        {
+          "label": "I just need this to stop affecting me",
+          "signals": {
+            "self": 1
+          },
+          "next": "Q10_REPAIR"
+        },
+        {
+          "label": "I want this to become better for everyone involved",
+          "signals": {
+            "other": 1
+          },
+          "next": "Q10_REPAIR"
+        },
+        {
+          "label": "I want to grow from this and reduce harm around me",
+          "signals": {
+            "other": 2
+          },
+          "next": "Q10_REPAIR"
+        }
+      ]
+    },
+
+    {
+      "id": "Q10_REPAIR",
+      "type": "question",
+      "axis": "radius",
+      "text": "What kind of next step feels most meaningful?",
+      "options": [
+        {
+          "label": "Protect myself first and leave it there",
+          "signals": {
+            "self": 1
+          },
+          "next": "DECISION_FINAL_PATTERN"
+        },
+        {
+          "label": "Take one responsible step for myself and one for the relationship",
+          "signals": {
+            "other": 1
+          },
+          "next": "DECISION_FINAL_PATTERN"
+        },
+        {
+          "label": "Act in a way that supports both personal growth and collective good",
+          "signals": {
+            "other": 2
+          },
+          "next": "DECISION_FINAL_PATTERN"
+        }
+      ]
+    },
+
+    {
+      "id": "DECISION_FINAL_PATTERN",
+      "type": "decision",
+      "decision_rule": "final_pattern",
+      "branches": [
+        {
+          "when": "always",
+          "next": "SUMMARY_NODE"
+        }
+      ]
+    },
+
+    {
+      "id": "SUMMARY_NODE",
+      "type": "summary",
+      "text": "Summary will be generated from your path through locus, orientation, and radius.",
+      "next": "END"
+    },
+
+    {
+      "id": "END",
+      "type": "end",
+      "text": "Reflection complete."
+    }
+  ]
+}

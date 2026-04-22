@@ -1,0 +1,54 @@
+# Tree Diagram
+
+```mermaid
+flowchart TD
+    START([START]) --> BRIDGE_INTRO_1[BRIDGE_INTRO_1]
+    BRIDGE_INTRO_1 --> BRIDGE_INTRO_2[BRIDGE_INTRO_2]
+    BRIDGE_INTRO_2 --> Q1[Q1_EVENT_CLARITY]
+
+    Q1 --> Q2[Q2_CONTROL]
+
+    Q2 --> DEC1{DECISION_LOCUS_1}
+    DEC1 -->|victim| RL1[REFLECT_LOCUS_VICTIM_1]
+    DEC1 -->|victor| RR1[REFLECT_LOCUS_VICTOR_1]
+    DEC1 -->|tie| Q2B[Q2B_AGENCY]
+
+    RL1 --> Q2B
+    RR1 --> Q2B
+
+    Q2B --> DEC2{DECISION_LOCUS_2}
+    DEC2 -->|victim| RL2[REFLECT_LOCUS_VICTIM_2]
+    DEC2 -->|victor| RR2[REFLECT_LOCUS_VICTOR_2]
+    DEC2 -->|tie| Q3[Q3_RESPONSE]
+
+    RL2 --> Q3
+    RR2 --> Q3
+
+    Q3 --> Q4[Q4_ACTION]
+    Q4 --> B2[BRIDGE_AXIS_2]
+
+    B2 --> Q5[Q5_EXPECTATION]
+    Q5 --> DEC3{DECISION_ORIENTATION_1}
+    DEC3 -->|entitlement| RO1[REFLECT_ORIENTATION_ENTITLED_1]
+    DEC3 -->|contribution| RO2[REFLECT_ORIENTATION_CONTRIBUTION_1]
+    DEC3 -->|tie| Q6[Q6_GIVE_TAKE]
+
+    RO1 --> Q6
+    RO2 --> Q6
+
+    Q6 --> Q7[Q7_IMPACT]
+    Q7 --> B3[BRIDGE_AXIS_3]
+
+    B3 --> Q8[Q8_CONCERN]
+    Q8 --> DEC4{DECISION_RADIUS_1}
+    DEC4 -->|self| RS1[REFLECT_RADIUS_SELF_1]
+    DEC4 -->|other| RS2[REFLECT_RADIUS_OTHER_1]
+    DEC4 -->|tie| Q9[Q9_VIEW]
+
+    RS1 --> Q9
+    RS2 --> Q9
+
+    Q9 --> Q10[Q10_REPAIR]
+    Q10 --> DECF{DECISION_FINAL_PATTERN}
+    DECF --> SUMMARY[SUMMARY_NODE]
+    SUMMARY --> END([END])
